@@ -1,0 +1,1406 @@
+
+index.html
+100%
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN LIFE | 함안군 칠원읍 환경 실천 대시보드</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --green:#278b57;
+  --dark:#175c3b;
+  --light:#eaf5ec;
+  --orange:#e99a43;
+  --text:#263b2e;
+  --muted:#829287;
+  --bg:#f5f8f3;
+  --border:#e5ece4;
+  --shadow:0 5px 22px rgba(39,100,60,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,select,input{font:inherit}
+button{cursor:pointer}
+
+header{
+  background:linear-gradient(125deg,#174e34,#278b57);
+  color:white;
+  padding:30px 6%;
+}
+.header-inner{
+  max-width:1200px;margin:auto;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:#b9e6bd}
+.header-sub{font-size:13px;color:#d8ecdc;margin-top:7px}
+.header-icon{font-size:43px}
+
+.container{
+  max-width:1200px;
+  margin:28px auto;
+  padding:0 20px 50px;
+}
+.section-title{
+  font-size:18px;font-weight:800;
+  margin:0 0 16px;
+  display:flex;align-items:center;gap:8px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-bottom:24px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:21px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+/* 캠페인 배너 */
+.campaign-banner{
+  background:linear-gradient(120deg,#175c3b,#359b61);
+  border-radius:20px;
+  padding:30px;
+  margin-bottom:27px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 7px 22px rgba(39,100,60,.13);
+}
+.campaign-content{position:relative;z-index:1}
+.campaign-label{
+  display:inline-block;
+  background:rgba(255,255,255,.17);
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.campaign-banner h1{
+  font-size:27px;
+  margin:17px 0 10px;
+  font-weight:900;
+  line-height:1.4;
+}
+.campaign-banner p{
+  font-size:14px;
+  line-height:1.9;
+  color:#e1f4e4;
+}
+.campaign-highlight{
+  display:inline-block;
+  margin-top:9px;
+  background:white;
+  color:#175c3b;
+  padding:11px 16px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:900;
+}
+.campaign-emoji{
+  font-size:85px;
+  padding:15px;
+  animation:sway 3s ease-in-out infinite;
+}
+
+/* 통계 카드 */
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-value{font-size:29px;font-weight:900;margin:10px 0 5px}
+.stat-desc{font-size:12px;color:var(--green)}
+
+.main-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:18px;margin-bottom:24px;
+}
+
+/* 나무 */
+.tree-card{
+  background:linear-gradient(145deg,#e5f4e5,#f5faf0);
+  border:1px solid #d7e9d7;
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.tree-card:before,.tree-card:after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+}
+.tree-card:before{
+  width:160px;height:160px;top:-70px;left:-50px;
+}
+.tree-card:after{
+  width:120px;height:120px;bottom:-60px;right:-30px;
+}
+.tree-content{position:relative;z-index:1}
+.tree-visual{
+  font-size:100px;
+  line-height:1.5;
+  animation:sway 3s ease-in-out infinite;
+  transform-origin:bottom center;
+}
+@keyframes sway{
+  0%,100%{transform:rotate(-3deg) translateY(0)}
+  50%{transform:rotate(3deg) translateY(-7px)}
+}
+@keyframes grow{
+  0%{transform:scale(.5);opacity:.2}
+  70%{transform:scale(1.15)}
+  100%{transform:scale(1);opacity:1}
+}
+.tree-pop{animation:grow .65s ease}
+.tree-message{font-weight:800;font-size:18px;margin:5px}
+.tree-sub{font-size:13px;color:#63816a;margin:8px 0 18px}
+.level-pill{
+  display:inline-block;
+  padding:7px 15px;
+  border-radius:30px;
+  color:var(--dark);
+  background:white;
+  font-size:13px;font-weight:800;
+}
+.progress-track{
+  background:#d4e6d4;
+  height:11px;border-radius:20px;
+  overflow:hidden;margin:10px 0 7px;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .5s;
+}
+.progress-label{
+  display:flex;justify-content:space-between;
+  font-size:12px;color:#63816a;
+}
+.reward-line{
+  display:flex;justify-content:center;
+  gap:22px;margin-top:18px;flex-wrap:wrap;
+}
+.reward-item{font-size:13px;color:#53735b}
+.reward-item strong{
+  display:block;font-size:20px;
+  color:var(--dark);margin-top:3px;
+}
+
+/* 실천 버튼 */
+.action-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.action-card select,.action-card input{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#fff;
+  color:var(--text);
+  margin:7px 0 12px;
+  outline-color:var(--green);
+}
+.primary-btn{
+  background:var(--green);
+  color:white;border:0;
+  border-radius:11px;
+  padding:14px;font-weight:800;
+  transition:.2s;
+}
+.primary-btn:hover{
+  background:var(--dark);
+  transform:translateY(-1px);
+}
+.secondary-btn{
+  background:var(--light);
+  color:var(--dark);
+  border:1px solid #d6e9d8;
+  border-radius:9px;
+  padding:9px 13px;
+  font-size:12px;font-weight:700;
+}
+.message{
+  min-height:20px;
+  text-align:center;color:var(--green);
+  font-size:13px;margin-top:12px;
+}
+
+/* 지역 통계 */
+.region-info{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  background:#f0f7ef;
+  border:1px solid #d9ead8;
+  border-radius:13px;
+  padding:16px;
+  margin-bottom:20px;
+}
+.region-info div{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.region-info span{
+  font-size:11px;color:#77917b;
+}
+.region-info strong{
+  font-size:13px;color:#205d3b;
+}
+.chart-card{margin-bottom:24px}
+.chart-wrap{height:300px;position:relative}
+.chart-note{
+  font-size:12px;color:var(--muted);
+  margin-top:14px;line-height:1.8;
+}
+.chart-note strong{color:var(--green)}
+
+/* 배지 */
+.badge-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:10px;
+}
+.badge-item{
+  text-align:center;
+  padding:14px 5px;
+  background:#f8faf7;
+  border:1px solid var(--border);
+  border-radius:13px;
+  opacity:.38;
+  filter:grayscale(1);
+}
+.badge-item.unlocked{
+  opacity:1;filter:none;
+  background:#f0f8ef;
+  border-color:#cce3ce;
+}
+.badge-icon{font-size:30px;margin-bottom:7px}
+.badge-name{font-size:11px;font-weight:800}
+.badge-condition{font-size:10px;color:var(--muted);margin-top:4px}
+.badge-status{font-size:10px;color:var(--green);margin-top:5px}
+
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;margin-bottom:24px;
+}
+
+/* 캘린더 */
+.calendar-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:15px;
+}
+.calendar-nav{display:flex;align-items:center;gap:10px}
+.calendar-nav button{
+  border:1px solid var(--border);
+  background:white;border-radius:8px;
+  padding:5px 11px;color:var(--green);
+}
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;text-align:center;
+}
+.calendar-day{
+  padding:9px 2px;
+  border-radius:9px;
+  min-height:54px;font-size:12px;
+}
+.calendar-day.weekday{
+  min-height:auto;color:var(--muted);
+  font-weight:800;
+}
+.calendar-day.today{border:1px solid var(--green)}
+.calendar-day.active{
+  background:#e0f1e1;
+  color:var(--dark);
+  font-weight:800;
+}
+.calendar-day .dot{
+  font-size:9px;color:var(--green);
+  display:block;margin-top:4px;
+}
+.calendar-legend{
+  font-size:11px;color:var(--muted);
+  margin-top:12px;
+}
+
+/* 기록 */
+.record-list{max-height:310px;overflow:auto}
+.record-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  gap:10px;
+}
+.record-info{font-size:13px;font-weight:700}
+.record-date{font-size:11px;color:var(--muted);margin-top:4px}
+.delete-btn{
+  border:0;background:#fff0ed;
+  color:#c75c48;padding:7px 9px;
+  border-radius:8px;font-size:11px;
+}
+.empty{
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);font-size:13px;
+}
+
+/* 종류별 통계 */
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;border-collapse:collapse;
+  font-size:13px;min-width:400px;
+}
+th,td{
+  padding:13px;text-align:center;
+  border-bottom:1px solid var(--border);
+}
+th{
+  color:var(--muted);
+  font-weight:700;background:#f8faf7;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;padding:25px;
+}
+.toast{
+  position:fixed;
+  bottom:25px;left:50%;
+  transform:translateX(-50%);
+  background:#205d3b;color:white;
+  padding:13px 20px;
+  border-radius:30px;
+  font-size:13px;z-index:20;
+  opacity:0;pointer-events:none;
+  transition:.3s;
+  box-shadow:var(--shadow);
+  white-space:nowrap;
+}
+.toast.show{opacity:1}
+
+@media(max-width:800px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .main-grid,.two-col{grid-template-columns:1fr}
+  .badge-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:600px){
+  .campaign-banner{padding:23px 18px}
+  .campaign-banner h1{font-size:21px}
+  .campaign-emoji{font-size:48px;padding:0}
+  .region-info{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  header{padding:24px 20px}
+  .container{padding:0 13px 35px;margin-top:18px}
+  .card{padding:16px}
+  .stat-value{font-size:24px}
+  .tree-visual{font-size:80px}
+  .badge-grid{grid-template-columns:repeat(3,1fr)}
+  .chart-wrap{height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo">🌿 GREEN <span>LIFE</span></div>
+      <div class="header-sub">
+        작은 실천으로 만드는 지속 가능한 지구
+      </div>
+    </div>
+    <div class="header-icon">🌍</div>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- 재활용 캠페인 -->
+<section class="campaign-banner">
+  <div class="campaign-content">
+    <span class="campaign-label">🌍 GREEN LIFE CAMPAIGN</span>
+    <h1>버려지는 쓰레기, 줄일 수 있습니다!</h1>
+    <p>
+      우리의 작은 재활용 실천이 깨끗한 함안군 칠원읍을 만듭니다.
+      <br>
+      지금 바로 분리배출에 동참해 주세요!
+    </p>
+    <div class="campaign-highlight">
+      ♻️ 올바른 분리배출은 환경 보호의 첫걸음입니다.
+    </div>
+  </div>
+  <div class="campaign-emoji">🌳</div>
+</section>
+
+<!-- 핵심 통계 -->
+<h2 class="section-title">🌱 나의 환경 실천 현황</h2>
+
+<div class="grid">
+  <div class="card">
+    <div class="stat-label">누적 재활용 실천</div>
+    <div class="stat-value" id="totalCount">0회</div>
+    <div class="stat-desc">꾸준한 실천이 변화를 만들어요</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-label">누적 포인트</div>
+    <div class="stat-value" id="totalPoints">0점</div>
+    <div class="stat-desc">실천 1회당 10포인트</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-label">획득한 꽃</div>
+    <div class="stat-value" id="flowerCount">0송이</div>
+    <div class="stat-desc">재활용 10회마다 꽃 1송이</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-label">현재 레벨</div>
+    <div class="stat-value" id="levelStat">Lv.1</div>
+    <div class="stat-desc" id="levelDesc">환경 지킴이 입문</div>
+  </div>
+</div>
+
+<!-- 나무 및 실천 -->
+<div class="main-grid">
+
+  <section class="tree-card">
+    <div class="tree-content">
+      <div class="level-pill" id="levelPill">
+        LEVEL 1 · 새싹 지킴이
+      </div>
+
+      <div class="tree-visual" id="tree">🌱</div>
+
+      <div class="tree-message" id="treeMessage">
+        첫 번째 실천을 기다리고 있어요!
+      </div>
+
+      <div class="tree-sub" id="treeStage">
+        나의 작은 새싹을 키워보세요.
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="levelProgress"></div>
+      </div>
+
+      <div class="progress-label">
+        <span id="progressText">다음 레벨까지 5회 남았어요</span>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="reward-line">
+        <div class="reward-item">
+          🌸 획득 꽃
+          <strong id="treeFlowers">0송이</strong>
+        </div>
+        <div class="reward-item">
+          ⭐ 환경 포인트
+          <strong id="treePoints">0점</strong>
+        </div>
+        <div class="reward-item">
+          ♻️ 실천 횟수
+          <strong id="treeCount">0회</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card action-card">
+    <h2 class="section-title">♻️ 오늘의 재활용 실천</h2>
+
+    <label for="recycleType" class="stat-label">
+      실천한 재활용 종류
+    </label>
+
+    <select id="recycleType">
+      <option value="플라스틱">🧴 플라스틱</option>
+      <option value="종이">📄 종이 및 종이팩</option>
+      <option value="유리">🍾 유리병</option>
+      <option value="캔">🥫 캔 및 고철</option>
+      <option value="비닐">🛍️ 비닐</option>
+      <option value="의류">👕 의류 및 섬유</option>
+      <option value="전자제품">🔌 전자제품</option>
+      <option value="기타">🌿 기타 환경 실천</option>
+    </select>
+
+    <label for="activityDate" class="stat-label">
+      실천 날짜
+    </label>
+
+    <input type="date" id="activityDate">
+
+    <button class="primary-btn" onclick="addRecycle()">
+      🌱 재활용 실천 완료!
+    </button>
+
+    <div class="message" id="message" aria-live="polite">
+      오늘의 실천으로 나무를 키워보세요!
+    </div>
+  </section>
+</div>
+
+<!-- 월별 지역 통계 -->
+<section class="card chart-card">
+  <h2 class="section-title">
+    📊 함안군 칠원읍 월별 생활폐기물 배출 현황
+  </h2>
+
+  <div class="region-info">
+    <div>
+      <span>📍 조사 지역</span>
+      <strong>경상남도 함안군 칠원읍</strong>
+    </div>
+    <div>
+      <span>📅 통계 기간</span>
+      <strong>2026년 5월 ~ 10월</strong>
+    </div>
+    <div>
+      <span>📌 통계 항목</span>
+      <strong>일반 쓰레기 · 재활용</strong>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-bottom:15px">
+    <div style="background:#fff8ed;border-radius:12px;padding:14px">
+      <div class="stat-label">일반 쓰레기 평균</div>
+      <div class="stat-value" style="font-size:22px" id="wasteAverage">0톤</div>
+    </div>
+
+    <div style="background:#edf7ef;border-radius:12px;padding:14px">
+      <div class="stat-label">재활용 평균</div>
+      <div class="stat-value" style="font-size:22px" id="recycleAverage">0톤</div>
+    </div>
+
+    <div style="background:#f5f6f2;border-radius:12px;padding:14px">
+      <div class="stat-label">일반 쓰레기 전월 대비</div>
+      <div class="stat-value" style="font-size:22px" id="wasteChange">-</div>
+    </div>
+
+    <div style="background:#f5f6f2;border-radius:12px;padding:14px">
+      <div class="stat-label">재활용 전월 대비</div>
+      <div class="stat-value" style="font-size:22px" id="recycleChange">-</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <canvas id="combinedChart"></canvas>
+  </div>
+
+  <div class="chart-note">
+    ※ 본 자료는 경상남도 함안군 칠원읍의 2026년 5월~10월
+    생활폐기물 배출 현황을 나타내기 위한 통계입니다.
+    일반 쓰레기와 재활용 배출량은 각각 톤 단위로 표시됩니다.
+    <br><br>
+    <strong>
+      🌱 일반 쓰레기 배출은 줄이고, 재활용은 늘려주세요!
+      올바른 분리배출과 생활 속 작은 실천이
+      깨끗하고 지속 가능한 칠원읍을 만듭니다.
+      <br>
+      ♻️ 오늘부터 함께 실천해 주세요!
+    </strong>
+    <br><br>
+    ※ 현재 그래프 수치는 예시 데이터이며 실제 공식 배출 통계와
+    대조하여 교체해야 합니다.
+  </div>
+</section>
+
+<!-- 업적 -->
+<section class="card" style="margin-bottom:24px">
+  <h2 class="section-title">🏆 나의 환경 보호 업적</h2>
+  <div class="stat-label" style="margin-bottom:15px">
+    재활용을 실천하고 다양한 업적 배지를 모아보세요!
+  </div>
+  <div class="badge-grid" id="badgeGrid"></div>
+</section>
+
+<!-- 캘린더와 기록 -->
+<div class="two-col">
+
+  <section class="card">
+    <div class="calendar-head">
+      <h2 class="section-title" style="margin:0">
+        📅 실천 캘린더
+      </h2>
+      <div class="calendar-nav">
+        <button onclick="changeMonth(-1)" aria-label="이전 달">‹</button>
+        <strong id="calendarTitle">2026년 12월</strong>
+        <button onclick="changeMonth(1)" aria-label="다음 달">›</button>
+      </div>
+    </div>
+
+    <div class="calendar-grid" id="calendar"></div>
+
+    <div class="calendar-legend">
+      🟢 재활용 실천 기록이 있는 날
+    </div>
+    <div id="calendarSummary" class="chart-note"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">📝 최근 실천 기록</h2>
+    <div class="record-list" id="recordList"></div>
+  </section>
+</div>
+
+<!-- 종류별 통계 -->
+<section class="card">
+  <h2 class="section-title">♻️ 재활용 종류별 실천 현황</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>종류</th>
+          <th>누적 실천</th>
+          <th>비율</th>
+        </tr>
+      </thead>
+      <tbody id="typeTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<div style="display:flex;justify-content:flex-end;margin-top:18px">
+  <button class="secondary-btn" onclick="resetTree()">
+    기록 전체 초기화
+  </button>
+</div>
+
+</main>
+
+<footer>
+  GREEN LIFE · 오늘의 작은 실천이 내일의 푸른 지구를 만듭니다 🌍
+  <br><br>
+  경상남도 함안군 칠원읍 환경 보호 캠페인
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ======================================
+// 1. 월별 통계 데이터
+// ======================================
+
+// 실제 측정된 자료로 교체해서 사용하세요.
+const months=['5월','6월','7월','8월','9월','10월'];
+const wasteData=[180,175,190,185,151.8,176.9];
+const recycleData=[12,13,11,14,12.78,13.52];
+
+let combinedChart=null;
+
+function initChart(){
+  const canvas=document.getElementById('combinedChart');
+  if(!canvas||typeof Chart==='undefined'){
+    console.error('Chart.js를 불러오지 못했습니다.');
+    return;
+  }
+
+  combinedChart=new Chart(canvas,{
+    type:'bar',
+    data:{
+      labels:months,
+      datasets:[
+        {
+          type:'bar',
+          label:'일반 쓰레기',
+          data:wasteData,
+          backgroundColor:'#E99A43',
+          borderRadius:6,
+          yAxisID:'y',
+          order:2
+        },
+        {
+          type:'line',
+          label:'재활용',
+          data:recycleData,
+          borderColor:'#278B57',
+          backgroundColor:'#278B57',
+          pointBackgroundColor:'#278B57',
+          pointRadius:5,
+          borderWidth:3,
+          tension:.35,
+          yAxisID:'y1',
+          order:1
+        }
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      interaction:{
+        mode:'index',
+        intersect:false
+      },
+      plugins:{
+        legend:{position:'bottom'},
+        tooltip:{
+          callbacks:{
+            label:context=>
+              context.dataset.label+': '+context.parsed.y+'톤'
+          }
+        }
+      },
+      scales:{
+        y:{
+          beginAtZero:true,
+          position:'left',
+          title:{
+            display:true,
+            text:'일반 쓰레기 (톤)'
+          }
+        },
+        y1:{
+          beginAtZero:true,
+          position:'right',
+          title:{
+            display:true,
+            text:'재활용 (톤)'
+          },
+          grid:{drawOnChartArea:false}
+        }
+      }
+    }
+  });
+}
+
+function updateStatistics(){
+  const avg=arr=>arr.reduce((a,b)=>a+b,0)/arr.length;
+
+  const change=arr=>{
+    const a=arr[arr.length-2];
+    const b=arr[arr.length-1];
+    if(a===0)return '-';
+    const value=((b-a)/a)*100;
+    return (value>0?'+':'')+value.toFixed(1)+'%';
+  };
+
+  document.getElementById('wasteAverage').textContent=
+    avg(wasteData).toFixed(1)+'톤';
+
+  document.getElementById('recycleAverage').textContent=
+    avg(recycleData).toFixed(1)+'톤';
+
+  document.getElementById('wasteChange').textContent=
+    change(wasteData);
+
+  document.getElementById('recycleChange').textContent=
+    change(recycleData);
+}
+
+// ======================================
+// 2. 저장 데이터
+// ======================================
+
+const STORAGE_KEY='greenLifeData';
+
+function getToday(){
+  const d=new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,'0'),
+    String(d.getDate()).padStart(2,'0')
+  ].join('-');
+}
+
+function normalizeOldDate(value){
+  if(typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
+    return value;
+  }
+
+  const parsed=new Date(value);
+
+  if(isNaN(parsed.getTime()))return getToday();
+
+  return [
+    parsed.getFullYear(),
+    String(parsed.getMonth()+1).padStart(2,'0'),
+    String(parsed.getDate()).padStart(2,'0')
+  ].join('-');
+}
+
+function loadData(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+
+    if(saved){
+      const parsed=JSON.parse(saved);
+
+      const records=Array.isArray(parsed.records)
+        ?parsed.records.filter(r=>r&&r.type&&r.date).map((r,i)=>({
+          id:r.id??'record-'+i,
+          type:String(r.type),
+          date:normalizeOldDate(r.date)
+        }))
+        :[];
+
+      return {
+        count:records.length,
+        records
+      };
+    }
+  }catch(e){
+    console.error('저장 데이터 읽기 오류',e);
+  }
+
+  // 기존 버전 데이터 호환
+  try{
+    const oldCount=Number(
+      localStorage.getItem('greenTreeCount')||0
+    );
+
+    const oldRecords=JSON.parse(
+      localStorage.getItem('greenTreeRecords')||'[]'
+    );
+
+    const records=Array.isArray(oldRecords)
+      ?oldRecords.map((r,i)=>({
+        id:'old-'+i,
+        type:r.type||'기타',
+        date:normalizeOldDate(r.date)
+      }))
+      :[];
+
+    return {
+      count:Math.max(oldCount,records.length),
+      records
+    };
+  }catch(e){
+    return {count:0,records:[]};
+  }
+}
+
+let state=loadData();
+let recycleCount=state.count;
+let records=state.records;
+
+function saveData(){
+  const data={
+    count:records.length,
+    records
+  };
+
+  recycleCount=records.length;
+
+  try{
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+
+    localStorage.setItem(
+      'greenTreeCount',
+      recycleCount
+    );
+
+    localStorage.setItem(
+      'greenTreeRecords',
+      JSON.stringify(records)
+    );
+  }catch(e){
+    showToast('저장 공간을 사용할 수 없습니다.');
+    console.error(e);
+  }
+}
+
+// ======================================
+// 3. 레벨과 나무 성장
+// ======================================
+
+const levels=[
+  {name:'새싹 지킴이',min:0},
+  {name:'초록 실천가',min:5},
+  {name:'환경 수호자',min:15},
+  {name:'그린 마스터',min:30},
+  {name:'지구 지킴이',min:50},
+  {name:'에코 레전드',min:80},
+  {name:'그린 히어로',min:120}
+];
+
+function getLevel(count){
+  let current=levels[0];
+
+  for(const level of levels){
+    if(count>=level.min)current=level;
+  }
+
+  const index=levels.indexOf(current);
+  const next=levels[index+1]||null;
+
+  return {current,next,index};
+}
+
+function getTree(count){
+  if(count>=50)return {
+    emoji:'🌸🌳🌸',
+    message:'완성된 그린트리!',
+    stage:'당신의 실천이 아름다운 숲을 만들었어요.'
+  };
+
+  if(count>=30)return {
+    emoji:'🌸🌳',
+    message:'꽃이 활짝 피었어요!',
+    stage:'건강하게 성장한 꽃나무입니다.'
+  };
+
+  if(count>=20)return {
+    emoji:'🌳🌸',
+    message:'나무에 꽃봉오리가 맺혔어요!',
+    stage:'조금만 더 실천하면 꽃이 활짝 피어요.'
+  };
+
+  if(count>=10)return {
+    emoji:'🌳',
+    message:'나무가 무럭무럭 자라고 있어요!',
+    stage:'튼튼한 나무로 성장했어요.'
+  };
+
+  if(count>=3)return {
+    emoji:'🌿',
+    message:'새싹이 건강하게 자라고 있어요!',
+    stage:'꾸준한 실천으로 나무를 키워보세요.'
+  };
+
+  if(count>=1)return {
+    emoji:'🌱',
+    message:'첫 번째 새싹이 자랐어요!',
+    stage:'작은 실천이 큰 변화를 만들어요.'
+  };
+
+  return {
+    emoji:'🌱',
+    message:'첫 번째 실천을 기다리고 있어요!',
+    stage:'나의 작은 새싹을 키워보세요.'
+  };
+}
+
+function updateTree(){
+  const {current,next,index}=getLevel(recycleCount);
+  const tree=getTree(recycleCount);
+  const flowers=Math.floor(recycleCount/10);
+  const points=recycleCount*10;
+
+  document.getElementById('totalCount').textContent=
+    recycleCount+'회';
+
+  document.getElementById('totalPoints').textContent=
+    points.toLocaleString()+'점';
+
+  document.getElementById('flowerCount').textContent=
+    flowers+'송이';
+
+  document.getElementById('levelStat').textContent=
+    'Lv.'+(index+1);
+
+  document.getElementById('levelDesc').textContent=
+    current.name;
+
+  document.getElementById('levelPill').textContent=
+    'LEVEL '+(index+1)+' · '+current.name;
+
+  document.getElementById('tree').textContent=
+    tree.emoji;
+
+  document.getElementById('treeMessage').textContent=
+    tree.message;
+
+  document.getElementById('treeStage').textContent=
+    tree.stage;
+
+  document.getElementById('treeFlowers').textContent=
+    flowers+'송이';
+
+  document.getElementById('treePoints').textContent=
+    points+'점';
+
+  document.getElementById('treeCount').textContent=
+    recycleCount+'회';
+
+  let progress=100;
+  let remaining=0;
+
+  if(next){
+    const span=next.min-current.min;
+    progress=((recycleCount-current.min)/span)*100;
+    remaining=next.min-recycleCount;
+  }
+
+  document.getElementById('levelProgress').style.width=
+    progress+'%';
+
+  document.getElementById('progressPercent').textContent=
+    Math.floor(progress)+'%';
+
+  document.getElementById('progressText').textContent=
+    next
+      ?'다음 레벨까지 '+remaining+'회 남았어요!'
+      :'최고 레벨을 달성했어요!';
+
+  saveData();
+}
+
+// ======================================
+// 4. 재활용 실천 등록 및 삭제
+// ======================================
+
+function addRecycle(){
+  const type=document.getElementById('recycleType').value;
+  const date=document.getElementById('activityDate').value;
+
+  if(!date){
+    showToast('실천 날짜를 선택해주세요.');
+    return;
+  }
+
+  if(date>getToday()){
+    showToast('미래 날짜에는 기록할 수 없어요.');
+    return;
+  }
+
+  const previousLevel=getLevel(recycleCount).index;
+  const previousFlowers=Math.floor(recycleCount/10);
+
+  recycleCount++;
+
+  records.unshift({
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,8),
+    type,
+    date
+  });
+
+  updateTree();
+  updateAll();
+
+  const newLevel=getLevel(recycleCount).index;
+  const newFlowers=Math.floor(recycleCount/10);
+
+  let msg='🌱 '+type+' 실천 완료! 나무가 성장했어요!';
+
+  if(newLevel>previousLevel){
+    msg='🎉 레벨 업! '+levels[newLevel].name+' 달성!';
+  }
+
+  if(newFlowers>previousFlowers){
+    msg='🌸 축하합니다! 꽃 1송이와 100포인트 보너스!';
+  }
+
+  document.getElementById('message').textContent=msg;
+  showToast(msg);
+}
+
+function deleteRecord(id){
+  if(!confirm('이 실천 기록을 삭제할까요?'))return;
+
+  const index=records.findIndex(
+    r=>String(r.id)===String(id)
+  );
+
+  if(index<0)return;
+
+  records.splice(index,1);
+  recycleCount=records.length;
+
+  updateTree();
+  updateAll();
+
+  showToast('기록이 삭제되었습니다.');
+}
+
+// ======================================
+// 5. 배지 시스템
+// ======================================
+
+const badges=[
+  {count:1,icon:'🌱',name:'첫걸음',desc:'첫 실천 달성'},
+  {count:5,icon:'♻️',name:'실천가',desc:'5회 실천'},
+  {count:10,icon:'🌸',name:'첫 꽃',desc:'10회 실천'},
+  {count:20,icon:'🌳',name:'나무 지킴이',desc:'20회 실천'},
+  {count:30,icon:'🌺',name:'꽃나무 마스터',desc:'30회 실천'},
+  {count:50,icon:'🏆',name:'에코 챔피언',desc:'50회 실천'},
+  {count:100,icon:'🌍',name:'지구 영웅',desc:'100회 실천'}
+];
+
+function updateBadges(){
+  const grid=document.getElementById('badgeGrid');
+  grid.innerHTML='';
+
+  badges.forEach(badge=>{
+    const unlocked=recycleCount>=badge.count;
+
+    const item=document.createElement('div');
+    item.className='badge-item'+
+      (unlocked?' unlocked':'');
+
+    item.innerHTML=`
+      <div class="badge-icon">${badge.icon}</div>
+      <div class="badge-name">${badge.name}</div>
+      <div class="badge-condition">${badge.desc}</div>
+      <div class="badge-status">
+        ${unlocked?'✓ 획득 완료':'🔒 미획득'}
+      </div>
+    `;
+
+    grid.appendChild(item);
+  });
+}
+
+// ======================================
+// 6. 실천 캘린더
+// ======================================
+
+let calendarDate=new Date();
+calendarDate.setDate(1);
+
+function changeMonth(direction){
+  calendarDate.setMonth(
+    calendarDate.getMonth()+direction
+  );
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const year=calendarDate.getFullYear();
+  const month=calendarDate.getMonth();
+  const firstDay=new Date(year,month,1).getDay();
+  const lastDate=new Date(year,month+1,0).getDate();
+  const today=getToday();
+
+  document.getElementById('calendarTitle').textContent=
+    year+'년 '+(month+1)+'월';
+
+  const counts={};
+
+  records.forEach(record=>{
+    if(!record.date)return;
+    counts[record.date]=(counts[record.date]||0)+1;
+  });
+
+  const grid=document.getElementById('calendar');
+  grid.innerHTML='';
+
+  ['일','월','화','수','목','금','토'].forEach(day=>{
+    const el=document.createElement('div');
+    el.className='calendar-day weekday';
+    el.textContent=day;
+    grid.appendChild(el);
+  });
+
+  for(let i=0;i<firstDay;i++){
+    const blank=document.createElement('div');
+    blank.className='calendar-day';
+    grid.appendChild(blank);
+  }
+
+  let monthlyTotal=0;
+
+  for(let day=1;day<=lastDate;day++){
+    const key=[
+      year,
+      String(month+1).padStart(2,'0'),
+      String(day).padStart(2,'0')
+    ].join('-');
+
+    const count=counts[key]||0;
+    monthlyTotal+=count;
+
+    const el=document.createElement('div');
+    el.className='calendar-day';
+
+    if(key===today)el.classList.add('today');
+    if(count>0)el.classList.add('active');
+
+    el.innerHTML=
+      `${day}${count>0?
+      '<span class="dot">● '+count+'회</span>':''}`;
+
+    grid.appendChild(el);
+  }
+
+  document.getElementById('calendarSummary').textContent=
+    '이번 달 총 '+monthlyTotal+'회의 실천 기록이 있어요.';
+}
+
+// ======================================
+// 7. 실천 기록
+// ======================================
+
+function renderRecords(){
+  const list=document.getElementById('recordList');
+  list.innerHTML='';
+
+  if(records.length===0){
+    list.innerHTML=
+      '<div class="empty">아직 기록이 없어요.<br>'+
+      '첫 번째 재활용을 실천해보세요! 🌱</div>';
+    return;
+  }
+
+  records.slice(0,50).forEach(record=>{
+    const item=document.createElement('div');
+    item.className='record-item';
+
+    const info=document.createElement('div');
+
+    const name=document.createElement('div');
+    name.className='record-info';
+    name.textContent='♻️ '+record.type;
+
+    const date=document.createElement('div');
+    date.className='record-date';
+    date.textContent=record.date;
+
+    info.append(name,date);
+
+    const del=document.createElement('button');
+    del.className='delete-btn';
+    del.textContent='삭제';
+
+    del.addEventListener('click',()=>{
+      deleteRecord(record.id);
+    });
+
+    item.append(info,del);
+    list.appendChild(item);
+  });
+}
+
+// ======================================
+// 8. 재활용 종류별 통계
+// ======================================
+
+function renderTypeTable(){
+  const types=[
+    '플라스틱','종이','유리','캔',
+    '비닐','의류','전자제품','기타'
+  ];
+
+  const tbody=document.getElementById('typeTable');
+  tbody.innerHTML='';
+
+  const counts={};
+  types.forEach(type=>counts[type]=0);
+
+  records.forEach(record=>{
+    if(counts[record.type]!==undefined){
+      counts[record.type]++;
+    }else{
+      counts['기타']++;
+    }
+  });
+
+  types.forEach(type=>{
+    const count=counts[type];
+
+    const percent=recycleCount>0
+      ?(count/recycleCount*100):0;
+
+    const tr=document.createElement('tr');
+
+    const td1=document.createElement('td');
+    td1.textContent=type;
+
+    const td2=document.createElement('td');
+    td2.textContent=count+'회';
+
+    const td3=document.createElement('td');
+    td3.textContent=percent.toFixed(1)+'%';
+
+    tr.append(td1,td2,td3);
+    tbody.appendChild(tr);
+  });
+}
+
+// ======================================
+// 9. 전체 업데이트
+// ======================================
+
+function updateAll(){
+  updateBadges();
+  renderCalendar();
+  renderRecords();
+  renderTypeTable();
+}
+
+function showToast(message){
+  const toast=document.getElementById('toast');
+  toast.textContent=message;
+  toast.classList.add('show');
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer=setTimeout(()=>{
+    toast.classList.remove('show');
+  },2500);
+}
+
+// ======================================
+// 10. 초기화
+// ======================================
+
+function resetTree(){
+  if(!confirm(
+    '모든 재활용 횟수와 기록을 삭제할까요? '+
+    '이 작업은 되돌릴 수 없습니다.'
+  )){
+    return;
+  }
+
+  recycleCount=0;
+  records=[];
+
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem('greenTreeCount');
+  localStorage.removeItem('greenTreeRecords');
+
+  updateTree();
+  updateAll();
+
+  document.getElementById('message').textContent=
+    '새싹부터 다시 시작합니다!';
+
+  showToast('환경 실천 기록이 초기화되었습니다.');
+}
+
+// ======================================
+// 11. 최초 실행
+// ======================================
+
+document.getElementById('activityDate').value=getToday();
+
+initChart();
+updateStatistics();
+updateTree();
+updateAll();
+
+</script>
+</body>
+</html>
+ 
